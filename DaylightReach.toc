@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Daylight Reach (DaylightUI Plugin)
+## Notes: A Daylight indicator for the reach and readiness of your chosen attack.
+## Author: Baraius
+## Category: DaylightUI Plugins
+## Group: DaylightReach
+## Version: 1.0.1
+## Dependencies: DaylightUI
+## OptionalDeps: SimpleAddonManager
+## IconTexture: Interface\Icons\Ability_Marksmanship
+## SavedVariables: DaylightReachDB
+## SavedVariablesPerCharacter: DaylightReachCharDB
+
+Libs\LibDataBroker-1.1.lua
+Status.lua
+Core.lua
+Display.lua
+Presets.lua

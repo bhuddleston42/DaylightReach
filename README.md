@@ -1,0 +1,18 @@
+# Daylight Reach
+
+Daylight Reach puts a small attack indicator near your character so you can see whether your chosen attack reaches the current hostile target.
+
+- Shows **Out of range**, **Ready**, or an in-range cooldown/usability state when the client can provide it.
+- Choose a learned targeted attack, melee attack, ranged weapon or wand; automatic selection follows the equipped weapon and class.
+- Uses Daylight's native colors, typography, options and mover.
+- Shows no status when there is no valid hostile target or the client cannot establish range.
+
+Open **/reach** to choose an attack, or **/reach settings** for options. **/rch** is also registered when unclaimed. The **Daylight Reach** broker opens settings with a left-click and the attack picker with a right-click. Out of combat, left-click the indicator for settings or right-click it to choose an attack. These configuration clicks can be disabled and pass through during combat.
+
+Move it with Daylight's normal frame unlock controls. The options page includes a clearly labeled appearance preview.
+
+Requires **DaylightUI with public API 1.22 or later** on **WoW: Forever**. It reports the chosen attack's range, rather than a guessed universal distance, and it does not cast or select targets for you. Readiness reflects the information exposed by the game; line of sight and other server-side restrictions can still prevent a cast.
+
+## Support
+
+Report reproducible problems through this repository's Issues tab. Include the addon version, client version and relevant error text.
