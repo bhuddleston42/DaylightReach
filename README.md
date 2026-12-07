@@ -2,6 +2,8 @@
 
 Daylight Reach puts a small attack indicator near your character so you can see whether your chosen attack reaches the current hostile target.
 
+![The selected attack is in range](https://media.forgecdn.net/attachments/2336/140/reach-ready-jpg.jpg)
+
 - Shows **Out of range**, **Ready**, or an in-range cooldown/usability state when the client can provide it.
 - Choose a learned targeted attack, melee attack, ranged weapon or wand; automatic selection follows the equipped weapon and class.
 - Uses Daylight's native colors, typography, options and mover.
@@ -13,7 +15,7 @@ Move it with Daylight's normal frame unlock controls. The options page includes 
 
 Requires **DaylightUI with public API 1.22 or later** on **WoW: Forever**. It reports the chosen attack's range, rather than a guessed universal distance, and it does not cast or select targets for you. Readiness reflects the information exposed by the game; line of sight and other server-side restrictions can still prevent a cast.
 
-## Put it on your bar
+## What's a broker?
 
 A broker is a small icon or live readout from an addon. Choose **Daylight Reach** to open settings or right-click to choose an attack.
 
