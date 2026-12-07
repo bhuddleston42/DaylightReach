@@ -13,6 +13,14 @@ Move it with Daylight's normal frame unlock controls. The options page includes 
 
 Requires **DaylightUI with public API 1.22 or later** on **WoW: Forever**. It reports the chosen attack's range, rather than a guessed universal distance, and it does not cast or select targets for you. Readiness reflects the information exposed by the game; line of sight and other server-side restrictions can still prevent a cast.
 
+## Put it on your bar
+
+A broker is a small icon or live readout from an addon. Choose **Daylight Reach** to open settings or right-click to choose an attack.
+
+- **Ellesmere UI** — In Data Bars, add a **Broker Plugin** block and choose the source.
+- **Daylight** — Pick the broker for a **Data Texts** slot in the Info Panel.
+- **Standalone bars** — Try the new [Broker Warden](https://github.com/bhuddleston42/BrokerWarden), Titan Panel or Bazooka. One display is enough.
+
 ## Support
 
 Report reproducible problems through this repository's Issues tab. Include the addon version, client version and relevant error text.
