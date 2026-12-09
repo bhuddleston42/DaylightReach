@@ -1,8 +1,8 @@
 # Daylight Reach
 
-Daylight Reach puts a small attack indicator near your character so you can see whether your chosen attack reaches the current hostile target.
+Daylight Reach adds the small bar below your character. In these two shots, the same attack shows red **Out of range** on the left and green **Ready** on the right after moving closer.
 
-![The selected attack is in range](https://media.forgecdn.net/attachments/2336/140/reach-ready-jpg.jpg)
+![Daylight Reach below the character, out of range on the left and ready on the right](https://media.forgecdn.net/attachments/2363/261/reach-comparison-png.png)
 
 - Shows **Out of range**, **Ready**, or an in-range cooldown/usability state when the client can provide it.
 - Choose a learned targeted attack, melee attack, ranged weapon or wand; automatic selection follows the equipped weapon and class.
