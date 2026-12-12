@@ -5,6 +5,11 @@ local fallbackIcon = "Interface\\Icons\\Ability_Marksmanship"
 local broker
 
 function ns.GetSelection()
+    local form = ns.SelectionForm()
+    if form then
+        local choices = DaylightReachCharDB and DaylightReachCharDB.forms
+        return choices and choices[form] or "auto"
+    end
     return DaylightReachCharDB and DaylightReachCharDB.spell or "auto"
 end
 
@@ -23,7 +28,14 @@ end
 
 local function selectSpell(choice)
     DaylightReachCharDB = DaylightReachCharDB or {}
-    DaylightReachCharDB.spell = choice
+    local form = ns.SelectionForm()
+    if form == "unknown" then return end
+    if form then
+        DaylightReachCharDB.forms = DaylightReachCharDB.forms or {}
+        DaylightReachCharDB.forms[form] = choice
+    else
+        DaylightReachCharDB.spell = choice
+    end
     ns.Refresh()
     updateBroker()
 end
@@ -152,6 +164,7 @@ events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
 events:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 events:RegisterEvent("SPELLS_CHANGED")
+events:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
 events:SetScript("OnEvent", function(_, event)
     if event == "PLAYER_LOGIN" then registerCommands() end
     updateBroker()

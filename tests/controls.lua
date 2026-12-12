@@ -63,7 +63,9 @@ C_SpellBook = {
         return slots[slot]
     end,
 }
+local form
 local ns = {
+    SelectionForm = function() return form end,
     ResolveSpell = function(id)
         if id == "auto" then id = 5019 end
         if id == 116 then id = 205 end
@@ -123,6 +125,16 @@ eq(settings, 2, "settings subcommand")
 eq(previews, 1, "preview subcommand")
 dispatch("auto")
 eq(ns.GetSelection(), "auto", "automatic subcommand")
+dispatch("133")
+form=1; fire("UPDATE_SHAPESHIFT_FORM")
+eq(broker.text,"Shoot","shifting refreshes the broker immediately with the automatic choice")
+eq(ns.GetSelection(),"auto","caster override does not leak into Cat")
+dispatch("205")
+eq(ns.GetSelection(),205,"Cat override saved")
+form=5; eq(ns.GetSelection(),"auto","Bear remains automatic")
+form=nil; eq(ns.GetSelection(),133,"caster choice restored")
+form=1; eq(ns.GetSelection(),205,"Cat choice restored")
+form=nil
 
 -- Exercise each kind of collision separately from unclaimed aliases.
 local original = function() end

@@ -9,6 +9,8 @@ local function spell(name, icon)
     return {name = name, iconID = icon, maxRange = 30}
 end
 local spells = {
+    [5176]=spell("Wrath",5176), [1082]=spell("Claw",1082), [3029]=spell("Claw",3029),
+    [1822]=spell("Rake",1822), [6807]=spell("Maul",6807),
     [5019] = spell("Shoot", 135466), [5143] = spell("Arcane Missiles", 136096),
     [5144] = spell("Arcane Missiles", 136096), [116] = spell("Frostbolt", 135846),
     [133] = spell("Fireball", 135812), [75] = spell("Auto Shot", 135190),
@@ -34,6 +36,7 @@ local function fixture()
     function issecretvalue(value) return value == testSecret end
     function GetTime() return state.now end
     function UnitClass() return state.class, state.class end
+    function GetShapeshiftFormID() return state.form end
     function GetUnitSpeed() return state.speed or 0 end
     function UnitExists(unit) return unit == "player" or (unit == "target" and state.target) end
     function UnitCanAttack(source,unit) return source=="player" and unit=="target" and state.hostile end
@@ -116,6 +119,22 @@ local function status(ns,id,want,seconds)
     if seconds then assert(type(remaining)=="number" and math.abs(remaining-seconds)<.01,
         ("expected %.2fs remaining, got %s"):format(seconds,tostring(remaining))) end
 end
+test("druid shifts on the same target",function(ns,s)
+    s.class="DRUID"
+    s.known={[5176]=true,[3029]=true,[1822]=true,[6807]=true,[6603]=true}
+    resolved(ns,"auto",5176)
+    s.form=1; resolved(ns,"auto",3029)
+    s.noPower=true; resolved(ns,"auto",3029)
+    s.known[3029]=nil; resolved(ns,"auto",1822)
+    s.known[1822]=nil; resolved(ns,"auto",6603)
+    s.form=5; resolved(ns,"auto",6807)
+    s.form=8; resolved(ns,"auto",6807)
+    for _,form in ipairs({2,3,4}) do
+        s.form=form; resolved(ns,"auto",false); status(ns,false,"idle")
+    end
+    s.form=31; resolved(ns,"auto",5176)
+    s.form=nil; resolved(ns,"auto",5176)
+end)
 test("explicit learned spell by number",function(ns) resolved(ns,116,116) end)
 test("explicit text ID",function(ns) resolved(ns,"5143",5143) end)
 test("unlearned explicit spell",function(ns) resolved(ns,133,nil) end)

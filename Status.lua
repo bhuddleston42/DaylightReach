@@ -22,6 +22,21 @@ local function boolean(value)
     if value == false or value == 0 then return false end
 end
 
+-- Forever's stance-bar positions depend on which forms the character knows.
+-- Form IDs stay the same as the player learns new forms.
+local feralAttacks = {
+    [1] = {1082, 1822}, -- Cat: Claw, Rake
+    [5] = {6807},       -- Bear and Dire Bear: Maul
+}
+function ns.SelectionForm()
+    local _, class = UnitClass("player")
+    if class ~= "DRUID" or not GetShapeshiftFormID then return end
+    local form = GetShapeshiftFormID()
+    if secret(form) then return "unknown" end
+    if form == 8 then return 5 end
+    if form and form ~= 0 and form ~= 31 then return form end -- caster and Moonkin share a pick
+end
+
 local function known(id)
     if C_SpellBook and C_SpellBook.IsSpellKnown and boolean(C_SpellBook.IsSpellKnown(id)) then return true end
     if IsPlayerSpell and boolean(IsPlayerSpell(id)) then return true end
@@ -70,7 +85,15 @@ local function resolve(selection)
         return
     end
     local _, class = UnitClass("player")
-    for _, candidate in ipairs(automatic[class] or {}) do
+    local candidates = automatic[class]
+    if class == "DRUID" then
+        local form = ns.SelectionForm()
+        if form then
+            candidates = feralAttacks[form]
+            if not candidates then return false end -- no automatic attack in travel or utility forms
+        end
+    end
+    for _, candidate in ipairs(candidates or {}) do
         local id, name, icon = learnedSpell(candidate)
         if id then return id, name, icon end
     end
@@ -175,6 +198,7 @@ local function castingDelay(api, now)
 end
 
 local function targetRange(id)
+    if id == false then return "idle" end
     local exists = UnitExists("target")
     if not secret(exists) and not boolean(exists) then return "idle" end
     local hostile = boolean(UnitCanAttack("player", "target"))

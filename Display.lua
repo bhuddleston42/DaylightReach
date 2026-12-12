@@ -122,7 +122,8 @@ local function onEvent(_, event, arg1, arg2)
         ns.ResetSwing()
         ns.Refresh()
         return
-    elseif event == "SPELLS_CHANGED" then
+    elseif event == "SPELLS_CHANGED" or event == "UPDATE_SHAPESHIFT_FORM" then
+        if event == "UPDATE_SHAPESHIFT_FORM" then ns.ResetSwing() end
         ns.Refresh()
         return
     end
@@ -169,7 +170,8 @@ local function create()
 
     monitor:SetScript("OnEvent", onEvent)
     for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "PLAYER_ENTERING_WORLD", "SPELLS_CHANGED",
-        "PLAYER_SWING", "WEAPON_SLOT_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
+        "PLAYER_SWING", "WEAPON_SLOT_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
+        "UPDATE_SHAPESHIFT_FORM" }) do
         pcall(monitor.RegisterEvent, monitor, event)
     end
     monitor:RegisterUnitEvent("UNIT_FLAGS", "target")
@@ -190,7 +192,8 @@ DUI:RegisterModule(addon, {
         groups = {{ label = "Attack indicator", items = {
             { type = "toggle", key = "enabled", label = "Show indicator",
               desc = "Show your chosen attack's status while you have a living enemy targeted." },
-            { type = "button", label = "Attack for this character", text = "Choose attack", func = openPicker },
+            { type = "button", label = "Attack for this character", text = "Choose attack", func = openPicker,
+              desc = "For druids, shift into the form you want to configure. Bear and Dire Bear share an attack. Moonkin uses your caster choice." },
             { type = "button", label = "Preview indicator", text = "Preview", func = ns.TogglePreview,
               desc = "Show the indicator for six seconds. Move it in Unlock frames." },
             { type = "toggle", key = "clickToConfigure", label = "Click pill to configure",

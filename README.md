@@ -5,7 +5,7 @@ Daylight Reach adds the small bar below your character. In these two shots, the 
 ![Daylight Reach below the character, out of range on the left and ready on the right](https://media.forgecdn.net/attachments/2363/261/reach-comparison-png.png)
 
 - Shows **Out of range**, **Ready**, or an in-range cooldown/usability state when the client can provide it.
-- Choose a learned targeted attack, melee attack, ranged weapon or wand; automatic selection follows the equipped weapon and class.
+- Automatic selection follows your class, equipped weapon and druid form. Cat uses a learned Claw or Rake, and Bear and Dire Bear use Maul. To pick your own attack, shift into that form and use **Choose attack**.
 - Uses Daylight's native colors, typography, options and mover.
 - Shows no status when there is no valid hostile target or the client cannot establish range.
 
