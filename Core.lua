@@ -26,6 +26,7 @@ local function updateBroker()
     broker.icon = icon or fallbackIcon
 end
 
+ns.RefreshProfileBroker=updateBroker
 local function selectSpell(choice)
     DaylightReachCharDB = DaylightReachCharDB or {}
     local form = ns.SelectionForm()

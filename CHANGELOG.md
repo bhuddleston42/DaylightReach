@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Save named profiles for display and attack preferences. Share future changes or copy settings once.
+
 ## 1.0.2
 
 - The attack indicator follows druid form changes, including entering and leaving Cat Form.

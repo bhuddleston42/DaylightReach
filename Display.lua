@@ -190,6 +190,7 @@ DUI:RegisterModule(addon, {
     options = { pages = {{
         id = "main", label = "Daylight Reach",
         groups = {{ label = "Attack indicator", items = {
+            { type = "button", label = "Daylight Reach", text = "Profiles", func = function() if ns.ShowProfiles then ns.ShowProfiles() end end },
             { type = "toggle", key = "enabled", label = "Show indicator",
               desc = "Show your chosen attack's status while you have a living enemy targeted." },
             { type = "button", label = "Attack for this character", text = "Choose attack", func = openPicker,

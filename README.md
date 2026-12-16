@@ -15,6 +15,12 @@ Move it with Daylight's normal frame unlock controls. The options page includes 
 
 Requires **DaylightUI with public API 1.22 or later** on **WoW: Forever**. It reports the chosen attack's range, rather than a guessed universal distance, and it does not cast or select targets for you. Readiness reflects the information exposed by the game; line of sight and other server-side restrictions can still prevent a cast.
 
+## Named settings profiles
+
+Open **Profiles** to save display and attack preferences. Each character starts with a separate profile. Choose a profile under **Current profile** to share future edits. **Copy from** replaces the active settings once. Use **Save as** first if you want a separate copy. Switching profiles takes effect in game.
+
+Display settings and attack choices transfer. Choose a profile suitable for this class.
+
 ## What's a broker?
 
 A broker is a small icon or live readout from an addon. Choose **Daylight Reach** to open settings or right-click to choose an attack.
