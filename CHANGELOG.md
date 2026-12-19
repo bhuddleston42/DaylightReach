@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Hover over Daylight Reach to check your current attack or see when your form has no available attack.
+
 ## 1.1.0
 
 - Save named profiles for display and attack preferences. Share future changes or copy settings once.

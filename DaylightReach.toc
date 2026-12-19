@@ -4,7 +4,7 @@
 ## Author: Baraius
 ## Category: DaylightUI Plugins
 ## Group: DaylightReach
-## Version: 1.1.0
+## Version: 1.1.1
 ## Dependencies: DaylightUI
 ## OptionalDeps: SimpleAddonManager
 ## IconTexture: Interface\Icons\Ability_Marksmanship

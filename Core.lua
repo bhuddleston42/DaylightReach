@@ -154,8 +154,9 @@ broker = LibStub("LibDataBroker-1.1"):NewDataObject("Daylight Reach", {
     end,
     OnTooltipShow = function(tip)
         local name = selectedInfo()
-        tip:AddLine("Daylight Reach")
-        if name then tip:AddLine(name, 1, 1, 1) end
+        if not tip.NumLines or tip:NumLines()==0 then tip:AddLine("Daylight Reach") end
+        if name then tip:AddLine(name, 1, 1, 1)
+        else tip:AddLine("No attack available for this form.",1,.75,.3) end
         tip:AddLine("Left-click for settings. Right-click to choose an attack.", 0.8, 0.85, 0.9)
     end,
 })

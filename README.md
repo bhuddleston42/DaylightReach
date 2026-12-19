@@ -23,7 +23,7 @@ Display settings and attack choices transfer. Choose a profile suitable for this
 
 ## What's a broker?
 
-A broker is a small icon or live readout from an addon. Choose **Daylight Reach** to open settings or right-click to choose an attack.
+A broker is a small icon or live readout from an addon. Hover over **Daylight Reach** to check the current attack or see when none is available. Click to open settings or right-click to choose an attack.
 
 - **Ellesmere UI** — In Data Bars, add a **Broker Plugin** block and choose the source.
 - **Daylight** — Pick the broker for a **Data Texts** slot in the Info Panel.
