@@ -29,6 +29,10 @@ A broker is a small icon or live readout from an addon. Choose **Daylight Reach*
 - **Daylight** — Pick the broker for a **Data Texts** slot in the Info Panel.
 - **Standalone bars** — Try [Broker Steward](https://github.com/bhuddleston42/BrokerWarden), Titan Panel or Bazooka. One display is enough.
 
+## UI support
+
+**Daylight** is required. The range indicator uses your Daylight fonts and colors. Move it alongside the rest of your layout with Daylight’s frame unlock controls.
+
 ## Support
 
 Report reproducible problems through this repository's Issues tab. Include the addon version, client version and relevant error text.
