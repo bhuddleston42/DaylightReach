@@ -4,7 +4,7 @@
 ## Author: Baraius
 ## Category: DaylightUI Plugins
 ## Group: DaylightReach
-## Version: 1.1.1
+## Version: 1.2.0
 ## Dependencies: DaylightUI
 ## OptionalDeps: SimpleAddonManager
 ## IconTexture: Interface\Icons\Ability_Marksmanship
@@ -18,5 +18,6 @@ Core.lua
 Display.lua
 Presets.lua
 Libs\StewardProfiles.lua
+WhatsNew.lua
 Libs\StewardSettings.lua
 Profiles.lua

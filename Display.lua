@@ -13,6 +13,10 @@ if not plugin or plugin.off then return end
 local me = API.For(addon)
 local pill, icon, label, accent, colors, monitor
 local enabled, previewUntil, hostPreview
+local flash, flashRemaining
+local wasOut, flashEnabled, chimeEnabled
+local FLASH_DURATION, FLASH_ALPHA = 0.35, 0.38
+local inRange = { ready = true, cooldown = true, unusable = true, inRange = true }
 local spellID, spellIcon
 local lastText, lastColor, lastIcon
 local moverKey = "plugin." .. addon .. ".pill"
@@ -28,13 +32,41 @@ local colorKeys = {
     missing = "LABEL", preview = "TEXT",
 }
 
+local function hideFlash()
+    if flashRemaining then
+        flashRemaining = nil
+        flash:Hide()
+    end
+end
+
+local function playRangeSound()
+    if PlaySoundFile then
+        PlaySoundFile("Interface\\AddOns\\DaylightReach\\InRange.ogg", "SFX")
+    end
+end
+
+-- Readiness can change many times while the target stays in range.
+local function updateRange(state)
+    local entered = wasOut and inRange[state]
+    wasOut = state == "out"
+    if not flashEnabled or not inRange[state] then
+        hideFlash()
+    elseif entered then
+        flashRemaining = FLASH_DURATION
+        flash:SetAlpha(FLASH_ALPHA)
+        flash:Show()
+    end
+    if entered and chimeEnabled then playRangeSound() end
+end
+
 local function paint()
     if not pill then return end
     local now = GetTime()
     if previewUntil and now >= previewUntil then previewUntil = nil end
     local preview = previewUntil ~= nil or hostPreview == true
-    if not enabled and not preview then pill:Hide(); monitor:Hide(); return end
+    if not enabled and not preview then updateRange(nil); pill:Hide(); monitor:Hide(); return end
     local state, seconds, reason = ns.ReadStatus(spellID, now)
+    updateRange(not preview and state)
     -- While range is unreadable, keep checking even though the pill is hidden.
     -- A target can become measurable as the player moves without raising an event.
     monitor:SetShown(preview or state ~= "idle")
@@ -73,7 +105,10 @@ end
 function ns.Refresh()
     if not pill then return end
     local id, _, texture = ns.ResolveSpell(ns.GetSelection())
+    if id ~= spellID then updateRange(nil) end
     spellID, spellIcon = id, texture
+    flashEnabled = DUI:Get(addon, "flashOnRange") ~= false
+    chimeEnabled = DUI:Get(addon, "chimeOnRange") ~= false
     enabled = DUI:Get(addon, "enabled") ~= false
     hostPreview = me.IsPreviewing("pill")
     pill:EnableMouse(canConfigure())
@@ -105,10 +140,12 @@ local function restyle()
     pill:SetSize(math.max(138, math.ceil(widest) + 48), math.max(28, math.ceil(label:GetStringHeight()) + 6))
     lastText, lastColor = nil, nil
     API.PaintAccent(accent, 0.9, "HORIZONTAL")
+    API.PaintAccent(flash, 1, "HORIZONTAL")
     paint()
 end
 
 local function onEvent(_, event, arg1, arg2)
+    if event == "PLAYER_TARGET_CHANGED" or event == "PLAYER_ENTERING_WORLD" then updateRange(nil) end
     if event == "PLAYER_SWING" then
         ns.RecordSwing(arg1, arg2)
     elseif event == "PLAYER_REGEN_DISABLED" then
@@ -153,6 +190,12 @@ local function create()
     accent:SetPoint("BOTTOMLEFT", pill, "BOTTOMLEFT", 14, 2)
     accent:SetPoint("BOTTOMRIGHT", pill, "BOTTOMRIGHT", -14, 2)
     accent:SetHeight(1)
+    -- Keep the icon, status text and Daylight's rounded border visible.
+    flash = pill:CreateTexture(nil, "BACKGROUND", nil, 2)
+    flash:SetTexture("Interface\\Buttons\\WHITE8X8")
+    flash:SetPoint("TOPLEFT", pill, "TOPLEFT", 3, -3)
+    flash:SetPoint("BOTTOMRIGHT", pill, "BOTTOMRIGHT", -3, 3)
+    flash:Hide()
     restyle()
 
     -- The mover owns the anchor, including profile changes and future reloads.
@@ -164,6 +207,14 @@ local function create()
 
     local elapsed = 0
     monitor:SetScript("OnUpdate", function(_, dt)
+        if flashRemaining then
+            flashRemaining = flashRemaining - dt
+            if flashRemaining <= 0 then
+                hideFlash()
+            else
+                flash:SetAlpha(FLASH_ALPHA * flashRemaining / FLASH_DURATION)
+            end
+        end
         elapsed = elapsed + dt
         if elapsed >= 0.10 then elapsed = 0; paint() end
     end)
@@ -186,13 +237,20 @@ local function openPicker()
 end
 
 DUI:RegisterModule(addon, {
-    plugin = addon, label = "Daylight Reach", defaults = { enabled = true, clickToConfigure = true },
+    plugin = addon, label = "Daylight Reach", defaults = { enabled = true, flashOnRange = true, chimeOnRange = true, clickToConfigure = true },
     options = { pages = {{
         id = "main", label = "Daylight Reach",
         groups = {{ label = "Attack indicator", items = {
             { type = "button", label = "Daylight Reach", text = "Profiles", func = function() if ns.ShowProfiles then ns.ShowProfiles() end end },
+            { type = "button", label = "Release notes", text = "What's New", func = function() if ns.ShowWhatsNew then ns.ShowWhatsNew() end end },
             { type = "toggle", key = "enabled", label = "Show indicator",
               desc = "Show your chosen attack's status while you have a living enemy targeted." },
+            { type = "toggle", key = "flashOnRange", label = "Flash on entering range",
+              desc = "Briefly highlight the indicator when your target comes into range, even during a cooldown." },
+            { type = "toggle", key = "chimeOnRange", label = "Sound on entering range",
+              desc = "Play a short chime once when your target comes into range. Uses your sound effects volume." },
+            { type = "button", label = "Range chime", text = "Play sound", func = playRangeSound,
+              desc = "Hear the chime once without changing your settings." },
             { type = "button", label = "Attack for this character", text = "Choose attack", func = openPicker,
               desc = "For druids, shift into the form you want to configure. Bear and Dire Bear share an attack. Moonkin uses your caster choice." },
             { type = "button", label = "Preview indicator", text = "Preview", func = ns.TogglePreview,
